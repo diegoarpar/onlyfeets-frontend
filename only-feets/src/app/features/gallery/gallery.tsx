@@ -13,7 +13,7 @@ export default function GalleryFeature() {
         <title>Only Feets</title>
       </Head>
       <main>
-        <Gallery images={imageList} />
+        <Gallery images={imageList} title="Feet Gallery" subtitle="Fresh sets, updated regularly." />
       </main>
     </div>
   );

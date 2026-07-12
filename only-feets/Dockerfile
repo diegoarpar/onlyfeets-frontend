@@ -1,24 +1,37 @@
 FROM node:22-alpine AS base
-# If you're using M1, M2 Mac, try this: 
-# FROM  --platform=linux/amd64 node:16.14.0-alpine
-
-# Set the working directory
-WORKDIR /usr/app
-
-# Copy package.json and package-lock.json
-COPY package*.json ./
-
-# Install dependencies
-RUN npm install
-
-# Copy the application files
-COPY . .
-
-# Expose the port
-EXPOSE 3002
-
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# ---- Dependencies (includes devDependencies, needed for the build) ----
+FROM base AS deps
+WORKDIR /usr/app
+COPY package*.json ./
+RUN npm ci
 
-# Start the application
-CMD ["npm", "run" , "dev"]
+# ---- Build ----
+FROM base AS builder
+WORKDIR /usr/app
+ENV NODE_ENV=production
+COPY --from=deps /usr/app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+# ---- Runtime ----
+FROM base AS runner
+WORKDIR /usr/app
+ENV NODE_ENV=production
+
+RUN addgroup --system --gid 1001 nodejs \
+    && adduser --system --uid 1001 nextjs
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+COPY --from=builder /usr/app/.next ./.next
+COPY --from=builder /usr/app/public ./public
+COPY --from=builder /usr/app/next.config.ts ./next.config.ts
+
+USER nextjs
+
+EXPOSE 3002
+
+CMD ["npm", "run", "start"]

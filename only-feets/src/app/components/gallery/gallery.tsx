@@ -1,9 +1,9 @@
 import "./css.css";
 import Slider from "react-slick";
-import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const Gallery = ({ images}) => {
+const Gallery = ({ images, title, subtitle }) => {
    const settings = {
     dots: true,
     infinite: true,
@@ -14,26 +14,26 @@ const Gallery = ({ images}) => {
     vertical: true,
     autoplaySpeed: 3000,
     verticalSwiping: true,
-    beforeChange: function(currentSlide, nextSlide) {
-      console.log("before change", currentSlide, nextSlide);
-    },
-    afterChange: function(currentSlide) {
-      console.log("after change", currentSlide);
-    }
   };
 
   return (
-    <div>
-      <div className="w-90 max-w-3xl mx-auto">
+    <section className="section">
+      {(title || subtitle) && (
+        <div className="section-heading">
+          {title && <h2>{title}</h2>}
+          {subtitle && <p>{subtitle}</p>}
+        </div>
+      )}
+      <div className="w-90 max-w-3xl mx-auto gallery-frame">
       <Slider {...settings}>
         {images.map((img, index) => (
           <div key={index}>
-            <img src={`${img}`} alt={`Slide ${index}`} className="w-full h-auto rounded-xl" />
+            <img src={`${img}`} alt={`Slide ${index}`} className="w-full h-auto rounded-2xl" />
           </div>
         ))}
       </Slider>
     </div>
-    </div>
+    </section>
   );
 };
 

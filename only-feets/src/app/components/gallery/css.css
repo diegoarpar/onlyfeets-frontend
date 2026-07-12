@@ -1,3 +1,30 @@
+.gallery-frame {
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+.gallery-frame .slick-dots {
+  bottom: -2rem;
+}
+
+.gallery-frame .slick-dots li button:before {
+  color: var(--muted);
+  opacity: 0.5;
+  font-size: 8px;
+}
+
+.gallery-frame .slick-dots li.slick-active button:before {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.gallery-frame .slick-slide img {
+  border: 1px solid var(--border);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

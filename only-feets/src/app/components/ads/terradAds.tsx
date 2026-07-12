@@ -1,8 +1,8 @@
 'use client'
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type JSX } from "react";
 
-export default function AdsterraBanner({addId}): JSX.Element {
-    const banner = useRef<HTMLDivElement>()
+export default function AdsterraBanner({addId}: {addId: string}): JSX.Element {
+    const banner = useRef<HTMLDivElement>(null)
 
     const atOptions = {
         key: addId,
@@ -16,7 +16,7 @@ export default function AdsterraBanner({addId}): JSX.Element {
         const conf = document.createElement('script')
         const script = document.createElement('script')
         script.type = 'text/javascript'
-        script.src = `www.highperformanceformat.com/${atOptions.key}/invoke.js`
+        script.src = `https://www.highperformanceformat.com/${atOptions.key}/invoke.js`
         conf.innerHTML = `atOptions = ${JSON.stringify(atOptions)}`
 
         banner.current.append(conf)
@@ -24,5 +24,14 @@ export default function AdsterraBanner({addId}): JSX.Element {
     }
 }, [banner])
 
-    return <div id="container-94c2add6df163002cd78c7966d02b348" className="mx-2 my-5 border border-gray-200 justify-center items-center text-white text-center" ref={banner}></div>
+    return (
+        <div className="flex flex-col items-center gap-2 my-8">
+            <span className="text-[0.65rem] tracking-[0.2em] uppercase text-muted">Advertisement</span>
+            <div
+                id="container-94c2add6df163002cd78c7966d02b348"
+                className="flex justify-center items-center text-white text-center rounded-lg border border-border bg-surface p-2"
+                ref={banner}
+            ></div>
+        </div>
+    )
 }

@@ -1,3 +1,48 @@
-.font-color-menu-bar {
-    color: white;
+.nav-link {
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--foreground);
+    background-color: var(--surface);
+}
+
+.nav-link-active {
+    color: var(--foreground);
+}
+
+.nav-link-active::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+.nav-link-mobile {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link-mobile:hover {
+    color: var(--foreground);
+    background-color: var(--surface);
+}
+
+.nav-link-mobile-active {
+    color: var(--accent);
+    background-color: var(--surface);
 }
