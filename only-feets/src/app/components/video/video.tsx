@@ -15,6 +15,8 @@ export default function VideoGallery({videos}) {
           <video
             key={currentVideo.file}
             controls
+            playsInline
+            preload="metadata"
             className="w-full rounded-xl"
             poster={currentVideo.thumbnail}
           >
