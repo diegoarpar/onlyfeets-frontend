@@ -3,7 +3,13 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const Gallery = ({ images, title, subtitle }) => {
+type GalleryProps = {
+  images: string[];
+  title?: string;
+  subtitle?: string;
+};
+
+const Gallery = ({ images, title, subtitle }: GalleryProps) => {
    const settings = {
     dots: true,
     infinite: true,

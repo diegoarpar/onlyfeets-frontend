@@ -1,6 +1,12 @@
 import { useState } from 'react';
 
-export default function VideoGallery({videos}) {
+type Video = {
+  file: string;
+  thumbnail: string;
+  title: string;
+};
+
+export default function VideoGallery({videos}: {videos: Video[]}) {
   const [currentVideo, setCurrentVideo] = useState(videos[0]);
 
   return (
