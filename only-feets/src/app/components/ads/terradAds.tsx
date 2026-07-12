@@ -16,7 +16,7 @@ export default function AdsterraBanner({addId}): JSX.Element {
         const conf = document.createElement('script')
         const script = document.createElement('script')
         script.type = 'text/javascript'
-        script.src = `//pl26680216.profitableratecpm.com/${atOptions.key}/invoke.js`
+        script.src = `www.highperformanceformat.com/${atOptions.key}/invoke.js`
         conf.innerHTML = `atOptions = ${JSON.stringify(atOptions)}`
 
         banner.current.append(conf)
