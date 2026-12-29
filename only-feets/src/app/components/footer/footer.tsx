@@ -5,6 +5,7 @@ const LINKS = [
   { href: "/pages/videos", label: "Videos" },
   { href: "/pages/colorfull", label: "Colorfull" },
   { href: "/pages/nails", label: "Nails" },
+  { href: "/pages/interactions", label: "Interactions" },
 ];
 
 export default function Footer() {

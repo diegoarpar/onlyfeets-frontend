@@ -30,7 +30,7 @@ const Gallery = ({ images, title, subtitle }: GalleryProps) => {
           {subtitle && <p>{subtitle}</p>}
         </div>
       )}
-      <div className="w-90 max-w-3xl mx-auto gallery-frame">
+      <div className="w-90 max-w-full mx-auto gallery-frame">
       <Slider {...settings}>
         {images.map((img, index) => (
           <div key={index}>
